@@ -4,7 +4,7 @@ import sqlite3
 from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
     QDialog,
     QFileDialog,
@@ -59,6 +59,9 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(localization.t("app_title"))
         self.resize(1400, 850)
         self._apply_theme()
+        self.setWindowIcon(
+            QIcon(str(ResourceService.resource_path("resources", "pathmigrator.png")))
+        )
         self._build_ui()
         self._connect_signals()
 

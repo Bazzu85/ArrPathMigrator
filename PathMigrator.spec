@@ -1,7 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-from PyInstaller.utils.hooks import collect_submodules
-
 block_cipher = None
 
 a = Analysis(
@@ -13,7 +11,7 @@ a = Analysis(
         ("templates", "templates"),
         ("config", "config"),
     ],
-    hiddenimports=collect_submodules("PySide6"),
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -32,6 +30,7 @@ exe = EXE(
     a.datas,
     [],
     name="PathMigrator",
+    icon="resources/pathmigrator.ico",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
