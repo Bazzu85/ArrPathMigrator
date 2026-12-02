@@ -157,6 +157,7 @@ class MainWindow(QMainWindow):
 
     def _connect_signals(self) -> None:
         self.database_browser.table_selected.connect(self.data_viewer.show_table)
+        self.database_browser.column_selected.connect(self.migration_panel.add_target_value)
         self.analyze_button.clicked.connect(self.analyze)
         self.start_button.clicked.connect(self.start_migration)
         self.stop_button.clicked.connect(self.stop_migration)

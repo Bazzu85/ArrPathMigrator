@@ -77,6 +77,9 @@ dist\
 The build scripts populate these folders. Missing writable folders are also
 created automatically at startup.
 
+Existing files in `dist\config\` and `dist\templates\` are preserved when
+building. Default configuration and templates are copied only when missing.
+
 ## Backup and restore
 
 Before each migration, PathMigrator creates:

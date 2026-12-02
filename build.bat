@@ -15,7 +15,7 @@ mkdir dist\templates 2>nul
 mkdir dist\resources 2>nul
 mkdir dist\config 2>nul
 mkdir dist\logs 2>nul
-copy /Y config\config.json dist\config\config.json >nul
-xcopy /E /I /Y templates dist\templates >nul
+if not exist "dist\config\config.json" copy /Y config\config.json dist\config\config.json >nul
+for %%F in (templates\*.json) do if not exist "dist\templates\%%~nxF" copy /Y "%%F" "dist\templates\%%~nxF" >nul
 xcopy /E /I /Y resources dist\resources >nul
 echo Built dist\PathMigrator.exe

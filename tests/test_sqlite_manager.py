@@ -47,3 +47,34 @@ def test_list_tables_and_columns(tmp_path: Path) -> None:
 
     assert [item.name for item in tables] == ["Movies"]
     assert columns[1] == {"name": "Path", "type": "TEXT"}
+
+
+def test_search_path_finds_matching_table_columns(tmp_path: Path) -> None:
+    database_path = tmp_path / "test.db"
+    connection = sqlite3.connect(database_path)
+    connection.execute("CREATE TABLE Series (Id INTEGER PRIMARY KEY, Path TEXT)")
+    connection.execute("CREATE TABLE Episodes (Id INTEGER PRIMARY KEY, RelativePath TEXT)")
+    connection.execute(
+        "INSERT INTO Series (Path) VALUES (?)",
+        ("H:\\Series\\Show",),
+    )
+    connection.execute(
+        "INSERT INTO Episodes (RelativePath) VALUES (?)",
+        ("H:\\Series\\Show\\Episode.mkv",),
+    )
+    connection.execute(
+        "INSERT INTO Episodes (RelativePath) VALUES (?)",
+        ("H:\\Other\\Episode.mkv",),
+    )
+    connection.commit()
+    connection.close()
+
+    manager = SQLiteManager(database_path)
+    manager.open(database_path)
+    results = manager.search_path("H:\\Series")
+    manager.close()
+
+    assert [(item.table, item.column, item.affected_rows) for item in results] == [
+        ("Episodes", "RelativePath", 1),
+        ("Series", "Path", 1),
+    ]

@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from models.models import TableInfo
+from models.models import PathUsage, TableInfo
 
 
 class SQLiteManager:
@@ -102,6 +102,26 @@ class SQLiteManager:
             (f"%{old_path}%",),
         ).fetchone()
         return int(row["count"])
+
+    def search_path(self, path: str) -> list[PathUsage]:
+        connection = self._require_connection()
+        results: list[PathUsage] = []
+        for table in self.list_tables():
+            if table.kind != "table":
+                continue
+            for column in self.list_columns(table.name):
+                table_id = self.quote_identifier(table.name)
+                column_id = self.quote_identifier(column["name"])
+                row = connection.execute(
+                    f"SELECT COUNT(*) AS count FROM {table_id} "
+                    f"WHERE {column_id} IS NOT NULL "
+                    f"AND CAST({column_id} AS TEXT) LIKE ?",
+                    (f"%{path}%",),
+                ).fetchone()
+                affected_rows = int(row["count"])
+                if affected_rows > 0:
+                    results.append(PathUsage(table.name, column["name"], affected_rows))
+        return results
 
     def execute_replacement(
         self,

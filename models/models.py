@@ -70,3 +70,10 @@ class AnalysisResult:
     old_path: str
     new_path: str
     affected_rows: int
+
+
+@dataclass(frozen=True, slots=True)
+class PathUsage:
+    table: str
+    column: str
+    affected_rows: int

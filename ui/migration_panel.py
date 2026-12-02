@@ -144,6 +144,12 @@ class MigrationPanel(QWidget):
                 self.targets.append(value)
                 self.refresh_targets()
 
+    def add_target_value(self, table: str, column: str) -> None:
+        value = MigrationTarget(table, column)
+        if value not in self.targets:
+            self.targets.append(value)
+            self.refresh_targets()
+
     def edit_target(self) -> None:
         item = self.target_list.currentItem()
         if item is None:
