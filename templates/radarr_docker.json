@@ -1,0 +1,8 @@
+{
+  "name": "Radarr Docker Migration",
+  "targets": [
+    {"table": "Movies", "column": "Path"},
+    {"table": "MovieFiles", "column": "RelativePath"}
+  ],
+  "path_mappings": []
+}

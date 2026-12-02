@@ -1,0 +1,8 @@
+{
+  "name": "Sonarr Docker Migration",
+  "targets": [
+    {"table": "Series", "column": "Path"},
+    {"table": "EpisodeFiles", "column": "RelativePath"}
+  ],
+  "path_mappings": []
+}
