@@ -12,3 +12,4 @@ wheels/
 .pytest_cache/
 .ruff_cache/
 logs/
+ArrPathMigrator.code-workspace
